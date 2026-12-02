@@ -1,9 +1,9 @@
 # D-Bus API — version 2
 
 Session bus: `org.enzimos.DevMonitor1`; object: `/org/enzimos/DevMonitor1`;
-interface: `org.enzimos.DevMonitor1`. Property `Version` (`u`) is **2**. The bus
-name remains unchanged. Version 1 clients must adapt to nullable `autostart` and
-the distinction between host socket ownership and published-container mappings.
+interface `org.enzimos.DevMonitor1`. The `Version` (`u`) property is 2.
+Version 2 distinguishes host socket ownership from published-container mappings
+and allows a null `autostart` value.
 Unknown fields must be ignored; unknown protocol versions must not enable controls.
 
 | Method | Signature | Result |
@@ -161,8 +161,7 @@ shortcuts also include the validated PID/start-time. Re-query when the user clic
 then use a process API with an argument vector and cwd, **never shell interpolation**.
 The native defaults are `/usr/bin/xdg-open file://...` and
 `/usr/bin/terminal-emulator --working-directory DIRECTORY`, with cwd also set to
-that directory. Package this with the Terminal revision implementing that flag;
-older Terminal versions prefer HOME and can ignore inherited cwd.
+that directory. The terminal must support `--working-directory` to open there.
 
 The service returns descriptors; it does not launch desktop applications.
 `devmon open` and the container open commands explicitly execute them. `--dry-run`

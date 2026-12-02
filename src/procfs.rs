@@ -110,9 +110,7 @@ impl Table {
                     continue;
                 }
                 if let Some(mut entry) = parse_stat(pid, &buffer) {
-                    // The kernel reports root as the /proc owner of non-dumpable
-                    // tasks (setuid programs, ssh-agent, gpg-agent); take the real
-                    // UID from `status` for those only, keeping the scan cheap.
+                    // The kernel gives root ownership of non-dumpable procfs entries, so read their real UID from status.
                     entry.uid = observed_uid(&item.path(), meta.uid());
                     entries.insert(pid, entry);
                 }

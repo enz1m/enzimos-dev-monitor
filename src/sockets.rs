@@ -141,7 +141,6 @@ const SOCK_DIAG_BY_FAMILY: u16 = 20;
 const DIAG_MESSAGE: usize = 72;
 
 fn encode_request(family: u8, protocol: u8, states: u32) -> Vec<u8> {
-    // nlmsghdr, then inet_diag_req_v2 with an all-zero socket id (no filter).
     let length = NLMSG_HEADER + 56;
     let mut bytes = Vec::with_capacity(length);
     bytes.extend_from_slice(&(length as u32).to_ne_bytes());

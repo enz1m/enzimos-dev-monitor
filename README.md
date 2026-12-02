@@ -40,8 +40,7 @@ devmon --engine /run/docker.sock container open-folder FULL_ID
 devmon --engine /run/docker.sock container open-terminal FULL_ID --dry-run
 ```
 
-The CLI takes two snapshots 500 ms apart to report CPU rates; that intentional
-sampling delay is not the CPU cost of scanning.
+The CLI samples twice, 500 ms apart, to compute CPU rates.
 
 Container names and prefixes of at least 12 hexadecimal characters must resolve
 uniquely across the selected engines. A full id is interpreted as an id, not another
@@ -60,18 +59,16 @@ and requires a terminal launcher that supports that argument.
 
 ## Service and cost
 
-`org.enzimos.DevMonitor1` is session-bus activated. Its API **Version is 2**;
-`autostart` may be unknown (`null`). See [API](docs/API.md).
+`org.enzimos.DevMonitor1` is session-bus activated. See [API](docs/API.md) for
+version 2 and its nullable `autostart` field.
 
-- No autonomous snapshots and no HTTP probes. **Do not poll with a closed panel.**
+- The service scans only on request. Stop polling when the panel closes.
 - Requests within 250 ms share work. Bounded queues reject overload rather than
   accumulating UI timer ticks. Slow engine/log work does not block port requests,
   process signals or D-Bus dispatch.
 - Engine event subscriptions are cancelled after five seconds without engine
   requests, including when only port requests continue.
-- The service exits after 60 seconds without calls or in-flight work. It retains
-  a small resident process during that grace period; it is not immediately zero
-  memory on panel close.
+- The service exits after 60 seconds without calls or in-flight work.
 - PSS, logs and shortcut resolution are explicit requests. Container counters
   come from identity-checked cgroups, not per-container stats streams.
 

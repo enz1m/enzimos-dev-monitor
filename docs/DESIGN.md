@@ -131,9 +131,8 @@ paths are evaluated as shell code. Native clients execute them only after a clic
 The CLI offers the same explicit actions, with dry-run support only for opening.
 
 Process logs query the accessible journal for the user's PID and current boot,
-bounded by process start time. They do not read or consume terminal output. Logs,
-PSS, directory resolution and any future HTTP/disk-usage probe stay on demand.
-There is currently no automatic HTTP probing or MCP exposure.
+bounded by process start time. Terminal output is outside the log API. Logs,
+PSS and directory resolution run only on request.
 
 A session bus is not a sandbox permission boundary. The service has its user's
 process and engine access. A shell plugin needs separate read/control broker

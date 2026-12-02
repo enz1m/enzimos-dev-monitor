@@ -110,7 +110,7 @@ fn send(pid: u32, start_time: u64, uid: u32, signal: i32) -> io::Result<()> {
     if fd < 0 {
         return Err(io::Error::last_os_error());
     }
-    // The pidfd now pins the process; confirm it is still the one from the snapshot.
+    // Recheck the snapshot identity after acquiring the pidfd to catch PID reuse.
     let same = read_stat(pid).is_some_and(|entry| {
         entry.start_time == start_time
             && process_uid(pid) == Some(uid)

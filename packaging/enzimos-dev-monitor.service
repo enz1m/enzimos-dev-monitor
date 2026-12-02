@@ -5,7 +5,6 @@ Description=enzimOS developer monitor (started on demand)
 Type=dbus
 BusName=org.enzimos.DevMonitor1
 ExecStart=/usr/lib/enzimos/enzimos-dev-monitor
-# Exits by itself after a minute without calls; the next call starts it again.
 Restart=no
 NoNewPrivileges=yes
 LockPersonality=yes

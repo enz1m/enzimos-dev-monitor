@@ -230,8 +230,7 @@ impl Monitor {
                         let Some(member) = table.entries.get(pid).filter(|p| p.uid == self.uid) else { continue };
                         count += 1;
                         rss = rss.saturating_add(member.rss_bytes);
-                        // A member new since the last snapshot counts as idle; only
-                        // an unsampled launcher leaves the tree's rate unknown.
+                        // An unsampled child counts as idle. Only an unsampled launcher makes the tree rate unknown.
                         let rate = self.cpu_rate(member, now, &mut samples);
                         sampled |= *pid == launcher_pid && rate.is_some();
                         cpu_total += rate.unwrap_or(0.0);
