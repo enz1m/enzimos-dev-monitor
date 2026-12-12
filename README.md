@@ -4,6 +4,13 @@ An on-demand view of listening ports, development servers and Docker/Podman
 containers. Framework-neutral labels come from commands and nearby project
 manifests, not a list of supported web frameworks.
 
+<table>
+  <tr>
+    <td align="center"><a href="docs/screenshots/dev-tools-light.png"><img src="docs/screenshots/dev-tools-light.png" width="400" alt="Dev Tools listing three local development servers with their ports, projects and actions, in light mode"></a><br><sub>Dev Tools · ports and servers by project</sub></td>
+    <td align="center"><a href="docs/screenshots/dev-tools-dark.png"><img src="docs/screenshots/dev-tools-dark.png" width="400" alt="The same Dev Tools view in dark mode"></a><br><sub>Dark mode</sub></td>
+  </tr>
+</table>
+
 ## Build
 
 Requires Rust 1.95 or newer and Linux. The service uses the session D-Bus;
