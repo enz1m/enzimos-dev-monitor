@@ -66,7 +66,7 @@ and requires a terminal launcher that supports that argument.
 
 ## Service and cost
 
-`org.enzimos.DevMonitor1` is session-bus activated. See [API](docs/API.md) for
+`dev.enzim.DevMonitor1` is session-bus activated. See [API](docs/API.md) for
 version 2 and its nullable `autostart` field.
 
 - The service scans only on request. Stop polling when the panel closes.

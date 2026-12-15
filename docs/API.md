@@ -1,7 +1,7 @@
 # D-Bus API — version 2
 
-Session bus: `org.enzimos.DevMonitor1`; object: `/org/enzimos/DevMonitor1`;
-interface `org.enzimos.DevMonitor1`. The `Version` (`u`) property is 2.
+Session bus: `dev.enzim.DevMonitor1`; object: `/dev/enzim/DevMonitor1`;
+interface `dev.enzim.DevMonitor1`. The `Version` (`u`) property is 2.
 Version 2 distinguishes host socket ownership from published-container mappings
 and allows a null `autostart` value.
 Unknown fields must be ignored; unknown protocol versions must not enable controls.

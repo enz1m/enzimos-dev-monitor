@@ -9,8 +9,8 @@ use std::sync::Arc;
 use std::time::Duration;
 use zbus::{fdo, message::Header};
 
-const NAME: &str = "org.enzimos.DevMonitor1";
-const PATH: &str = "/org/enzimos/DevMonitor1";
+const NAME: &str = "dev.enzim.DevMonitor1";
+const PATH: &str = "/dev/enzim/DevMonitor1";
 
 struct Service {
     ports: Lane<Ports>,
@@ -59,7 +59,7 @@ fn endpoint(engine: &str, socket: &str) -> std::io::Result<engines::Endpoint> {
         .ok_or_else(|| std::io::Error::new(std::io::ErrorKind::InvalidInput, "unknown or stopped container engine"))
 }
 
-#[zbus::interface(name = "org.enzimos.DevMonitor1")]
+#[zbus::interface(name = "dev.enzim.DevMonitor1")]
 impl Service {
     async fn snapshot(
         &self,

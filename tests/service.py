@@ -103,9 +103,9 @@ def main():
         listener = subprocess.Popen([sys.executable, '-c', 'import socket,time; s=socket.socket(); s.bind(("127.0.0.1",0)); s.listen(); print(s.getsockname()[1],flush=True); time.sleep(90)'], cwd=project,
                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         listener_port = int(listener.stdout.readline())
-        base = ['busctl', '--json=short', '--address=' + address, 'call', 'org.enzimos.DevMonitor1', '/org/enzimos/DevMonitor1']
+        base = ['busctl', '--json=short', '--address=' + address, 'call', 'dev.enzim.DevMonitor1', '/dev/enzim/DevMonitor1']
 
-        def call(method, signature=None, *arguments, interface='org.enzimos.DevMonitor1'):
+        def call(method, signature=None, *arguments, interface='dev.enzim.DevMonitor1'):
             command = base + [interface, method]
             if signature:
                 command += [signature, *map(str, arguments)]
@@ -118,7 +118,7 @@ def main():
 
         try:
             for _ in range(40):
-                result = subprocess.run(base + ['org.freedesktop.DBus.Properties', 'Get', 'ss', 'org.enzimos.DevMonitor1', 'Version'], capture_output=True, text=True, timeout=3)
+                result = subprocess.run(base + ['org.freedesktop.DBus.Properties', 'Get', 'ss', 'dev.enzim.DevMonitor1', 'Version'], capture_output=True, text=True, timeout=3)
                 if result.returncode == 0:
                     break
                 time.sleep(.025)
@@ -128,7 +128,7 @@ def main():
                 slow = pool.submit(call, 'Snapshot', 'bbb', 'false', 'false', 'true')
                 assert entered.wait(3)
                 before = time.monotonic()
-                call('Get', 'ss', 'org.enzimos.DevMonitor1', 'Version', interface='org.freedesktop.DBus.Properties')
+                call('Get', 'ss', 'dev.enzim.DevMonitor1', 'Version', interface='org.freedesktop.DBus.Properties')
                 fast = call('Snapshot', 'bbb', 'false', 'false', 'false')
                 latency = time.monotonic() - before
                 assert latency < .6, latency
@@ -160,8 +160,8 @@ def main():
                 time.sleep(.25)
             assert state['closed'] >= 1, state
             assert state['lists'] == lists, state
-            refused = subprocess.run(['dbus-send', '--bus=' + address, '--print-reply', '--dest=org.enzimos.DevMonitor1', '/org/enzimos/DevMonitor1',
-                                      'org.enzimos.DevMonitor1.Signal', f'uint32:{listener.pid}', f'uint64:{start}', 'boolean:false', 'boolean:false'],
+            refused = subprocess.run(['dbus-send', '--bus=' + address, '--print-reply', '--dest=dev.enzim.DevMonitor1', '/dev/enzim/DevMonitor1',
+                                      'dev.enzim.DevMonitor1.Signal', f'uint32:{listener.pid}', f'uint64:{start}', 'boolean:false', 'boolean:false'],
                                      capture_output=True, text=True, timeout=5)
             assert refused.returncode != 0 and 'AccessDenied' in refused.stderr, refused
             assert listener.poll() is None, 'unadmitted caller signalled a process'
