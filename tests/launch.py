@@ -17,7 +17,7 @@ def inside(root, cli):
     try:
         time.sleep(.05)
         start = Path(f'/proc/{child.pid}/stat').read_text().rsplit(') ', 1)[1].split()[19]
-        for kind, executable in [('folder', 'xdg-open'), ('terminal', 'terminal-emulator')]:
+        for kind, executable in [('folder', 'xdg-open'), ('terminal', 'enzim-terminal')]:
             run = subprocess.run([cli, 'open', str(child.pid), kind, '--start-time', start], capture_output=True, text=True, timeout=3)
             assert run.returncode == 0, run.stderr
             result = project / ('capture-' + executable + '.json')
@@ -56,7 +56,7 @@ def main():
         stub.chmod(0o700)
         result = subprocess.run(['bwrap', '--ro-bind', '/', '/', '--bind', str(root), str(root), '--tmpfs', '/usr/bin',
             '--ro-bind', str(Path(sys.executable).resolve()), '/usr/bin/python3', '--ro-bind', str(stub), '/usr/bin/xdg-open',
-            '--ro-bind', str(stub), '/usr/bin/terminal-emulator', '--unshare-user', '--uid', '0', '--gid', '0',
+            '--ro-bind', str(stub), '/usr/bin/enzim-terminal', '--unshare-user', '--uid', '0', '--gid', '0',
             '--unshare-pid', '--unshare-net', '--proc', '/proc', '--dev', '/dev', '--die-with-parent',
             '/usr/bin/python3', str(Path(__file__).resolve()), '--inside', str(root), cli], capture_output=True, text=True, timeout=12)
         assert result.returncode == 0, result.stdout + result.stderr

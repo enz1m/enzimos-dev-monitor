@@ -45,7 +45,7 @@ pub fn for_directory(directory: &str) -> io::Result<DirectoryShortcuts> {
     Ok(DirectoryShortcuts {
         folder: Launch { argv: vec!["/usr/bin/xdg-open".into(), folder_uri.clone()], directory: directory.clone() },
         terminal: Launch {
-            argv: vec!["/usr/bin/terminal-emulator".into(), "--working-directory".into(), directory.clone()],
+            argv: vec!["/usr/bin/enzim-terminal".into(), "--working-directory".into(), directory.clone()],
             directory: directory.clone(),
         },
         directory,

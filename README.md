@@ -61,7 +61,7 @@ Opening folders/terminals is explicit and passes an argument vector plus a
 working directory, never a shell command. A process path must name the same
 filesystem object in the host namespace. Compose shortcuts use its declared host
 project directory. The shell can consume the same launch descriptors instead of
-asking the service to launch UI applications. The terminal descriptor uses `/usr/bin/terminal-emulator --working-directory`
+asking the service to launch UI applications. The terminal descriptor uses `/usr/bin/enzim-terminal --working-directory`
 and requires a terminal launcher that supports that argument.
 
 ## Service and cost

@@ -160,7 +160,7 @@ launch descriptors. Each descriptor is `{argv: [...], directory: ...}`. Process
 shortcuts also include the validated PID/start-time. Re-query when the user clicks;
 then use a process API with an argument vector and cwd, **never shell interpolation**.
 The native defaults are `/usr/bin/xdg-open file://...` and
-`/usr/bin/terminal-emulator --working-directory DIRECTORY`, with cwd also set to
+`/usr/bin/enzim-terminal --working-directory DIRECTORY`, with cwd also set to
 that directory. The terminal must support `--working-directory` to open there.
 
 The service returns descriptors; it does not launch desktop applications.

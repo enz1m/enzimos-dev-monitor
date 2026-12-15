@@ -144,7 +144,7 @@ def main():
             assert shortcuts['folder_uri'].endswith('project%20with%20spaces')
             container_paths = call('ContainerShortcuts', 'sss', 'podman', str(endpoint), identifier)
             assert container_paths['directory'] == str(project)
-            assert container_paths['terminal']['argv'] == ['/usr/bin/terminal-emulator', '--working-directory', container_paths['directory']]
+            assert container_paths['terminal']['argv'] == ['/usr/bin/enzim-terminal', '--working-directory', container_paths['directory']]
             dry_run = subprocess.run([CLI, 'open', str(listener.pid), 'terminal', '--dry-run', '--start-time', str(start)], capture_output=True, text=True, timeout=5)
             assert dry_run.returncode == 0, dry_run.stderr
             assert json.loads(dry_run.stdout)['directory'] == str(project)
