@@ -6,7 +6,7 @@ use std::os::unix::fs::MetadataExt;
 use std::path::Path;
 
 /// The installed Shell, the only default client for process and container control.
-pub const SHELL: &str = "/usr/lib/enzui/bin/enzimos-shell";
+pub const SHELL: &str = "/usr/lib/enzimos-desktop/bin/enzimos-shell";
 
 /// What a call can reach.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
