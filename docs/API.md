@@ -27,7 +27,7 @@ start time simply to make a failed action succeed.
 
 Callers must run as the service's user outside a Flatpak sandbox. `Signal`,
 `Container`, `ContainerLogs` and `ProcessLogs` additionally require the caller
-process itself to run the installed Shell (`/usr/lib/enzui/bin/enzui-shell`, or
+process itself to run the installed Shell (`/usr/lib/enzui/bin/enzimos-shell`, or
 the root-owned executable named by the service's `--control-client` option);
 other callers receive `org.freedesktop.DBus.Error.AccessDenied`. The `Version`
 property is open to every caller.

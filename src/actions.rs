@@ -11,10 +11,10 @@ use crate::procfs::{Table, current_uid, process_uid, read_stat};
 const PROTECTED: &[&str] = &[
     "systemd",
     "Hyprland",
-    "enz-hyprland",
-    "enzui-shell",
-    "enzui-lock",
-    "enzui-greeter",
+    "enzimos-hyprlan", // Linux task name for enzimos-hyprland.
+    "enzimos-shell",
+    "enzimos-lock",
+    "enzimos-greeter",
     "pipewire",
     "wireplumber",
     "pipewire-pulse",
@@ -172,7 +172,7 @@ mod tests {
         let _ = child.kill();
         let _ = child.wait();
         assert!(signal(1, Table::scan().entries.get(&1).map_or(0, |e| e.start_time), Scope::Process, true).is_err());
-        for name in ["oo7-daemon", "oo7-daemon-logi", "enz-hyprland"] {
+        for name in ["oo7-daemon", "oo7-daemon-logi", "enzimos-hyprlan"] {
             let mut protected = Command::new("sh")
                 .args(["-c", "printf '%s' \"$1\" > /proc/self/comm; read answer", "fixture", name])
                 .stdin(std::process::Stdio::piped())

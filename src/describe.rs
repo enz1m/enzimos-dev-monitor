@@ -35,7 +35,7 @@ pub const SESSION_PROCESSES: &[&str] = &[
     "ghostty",
     "xterm",
     "Hyprland",
-    "enzui-shell",
+    "enzimos-shell",
     "code",
     "electron",
     "zed",
