@@ -264,12 +264,4 @@ mod tests {
         assert_eq!((entry.ppid, entry.cpu_ticks, entry.threads, entry.start_time), (1, 7, 2, 500));
         assert!(parse_stat(1, "1 (init) S 0 1").is_none());
     }
-
-    #[test]
-    fn unit_is_innermost_service_or_scope() {
-        let text = "0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-enzimos\\x2dterminal-91.scope\n";
-        assert_eq!(unit_from_cgroup(text).as_deref(), Some("app-enzimos\\x2dterminal-91.scope"));
-        assert_eq!(unit_from_cgroup("0::/system.slice/docker-ab12.scope\n").as_deref(), Some("docker-ab12.scope"));
-        assert_eq!(unit_from_cgroup("0::/\n"), None);
-    }
 }

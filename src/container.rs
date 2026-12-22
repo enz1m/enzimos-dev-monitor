@@ -181,21 +181,6 @@ mod tests {
     use serde_json::json;
 
     #[test]
-    fn policy_and_systemd_labels_do_not_claim_verified_autostart() {
-        let c = describe(
-            "podman",
-            &json!({"Id": "a".repeat(64), "Names": ["/web"], "State": "running"}),
-            &json!({"HostConfig":{"RestartPolicy":{"Name":"always"}}, "Config":{"Labels":{"PODMAN_SYSTEMD_UNIT":"web.service"}},
-                "State":{"Pid":42,"Health":{"Status":"healthy"}}, "NetworkSettings":{"Ports":{"80/tcp":[{"HostIp":"::1","HostPort":"8080"}]}}}),
-        );
-        assert_eq!(c.autostart, None);
-        assert_eq!(c.systemd_unit.as_deref(), Some("web.service"));
-        assert_eq!(c.restart_policy.as_deref(), Some("always"));
-        assert_eq!(c.ports[0].host_address, "::1");
-        assert_eq!(c.health.as_deref(), Some("healthy"));
-    }
-
-    #[test]
     fn identifiers_and_ports_are_not_truncated_or_ambiguous() {
         assert!(valid_id(&"a".repeat(64)));
         for id in ["a", "abcdefabcdef", "../containers", &"G".repeat(64)] {

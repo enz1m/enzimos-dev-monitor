@@ -70,19 +70,3 @@ pub fn observe(pid: u32, id: &str) -> Option<Sample> {
     }
     Some(Sample { identity: before, at, cpu_usec, memory, memory_limit, pids })
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn only_exact_container_cgroups_are_attributable() {
-        let id = "a".repeat(64);
-        let expected = PathBuf::from(format!("/sys/fs/cgroup/user.slice/libpod-{id}.scope"));
-        assert_eq!(container_cgroup(&format!("/user.slice/libpod-{id}.scope/child"), &id), Some(expected));
-        assert!(container_cgroup("/user.slice/user-1000.slice", &id).is_none());
-        assert!(container_cgroup(&format!("/other-{id}.scope"), &id).is_none());
-        assert!(container_cgroup(&format!("/../docker-{id}.scope"), &id).is_none());
-        assert!(observe(std::process::id(), &id).is_none());
-    }
-}

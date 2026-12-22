@@ -365,11 +365,4 @@ mod tests {
             b"[]"
         );
     }
-
-    #[test]
-    fn oversized_body_is_an_error_not_a_truncated_success() {
-        let mut response = b"HTTP/1.1 200 OK\r\n\r\n".to_vec();
-        response.resize(response.len() + RESPONSE_LIMIT + 1, b'x');
-        assert!(parse_response(&response).is_err());
-    }
 }

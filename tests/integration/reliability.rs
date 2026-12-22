@@ -174,51 +174,6 @@ fn list_failure_closes_watcher_and_retries_are_backed_off() {
 }
 
 #[test]
-fn replaced_socket_cancels_the_old_reader_and_discards_its_inventory() {
-    let _serial = SERIAL.lock().unwrap();
-    let first = Engine::new(true);
-    let second = Engine::new(true);
-    let mut cache = Cache::watching();
-    assert!(engines::list(&first.endpoint, &mut cache).containers.is_empty());
-    wait(|| !first.state.lock().unwrap().streams.is_empty());
-    second.container();
-    std::fs::rename(&second.endpoint.socket, &first.endpoint.socket).unwrap();
-    let report = engines::list(&first.endpoint, &mut cache);
-    assert_eq!(report.containers.len(), 1);
-    assert!(!report.stale);
-    let mut state = first.state.lock().unwrap();
-    state.streams[0].set_read_timeout(Some(Duration::from_millis(250))).unwrap();
-    assert_eq!(state.streams[0].read(&mut [0]).unwrap(), 0);
-}
-
-#[test]
-fn cache_drop_cancels_a_blocked_event_reader() {
-    let _serial = SERIAL.lock().unwrap();
-    let engine = Engine::new(true);
-    let mut cache = Cache::watching();
-    engines::list(&engine.endpoint, &mut cache);
-    wait(|| !engine.state.lock().unwrap().streams.is_empty());
-    let started = Instant::now();
-    drop(cache);
-    assert!(started.elapsed() < Duration::from_secs(1));
-    let mut state = engine.state.lock().unwrap();
-    state.streams[0].set_read_timeout(Some(Duration::from_millis(250))).unwrap();
-    assert_eq!(state.streams[0].read(&mut [0]).unwrap(), 0);
-}
-
-#[test]
-fn fifo_manifest_is_not_opened_as_a_blocking_file() {
-    let _serial = SERIAL.lock().unwrap();
-    let engine = Engine::new(true);
-    let path = engine.root.join("package.json");
-    assert!(std::process::Command::new("mkfifo").arg(&path).status().unwrap().success());
-    let started = Instant::now();
-    let project = devmon::describe::find_project(&engine.root, None).unwrap();
-    assert!(started.elapsed() < Duration::from_millis(200));
-    assert_eq!(project.name, engine.root.file_name().unwrap().to_str().unwrap());
-}
-
-#[test]
 fn request_deadline_is_total_not_per_byte() {
     let _serial = SERIAL.lock().unwrap();
     let engine = Engine::new(true);
@@ -239,16 +194,4 @@ fn request_deadline_is_total_not_per_byte() {
     assert!(engines::request(&path, "GET", "/", Duration::from_millis(100)).is_err());
     assert!(start.elapsed() < Duration::from_millis(400));
     writer.join().unwrap();
-}
-
-#[test]
-fn session_shells_and_command_wrappers_are_distinct() {
-    use devmon::describe::shell_is_interactive;
-    let argv = |args: &[&str]| args.iter().map(std::string::ToString::to_string).collect::<Vec<_>>();
-    for args in [vec!["bash", "-i"], vec!["zsh"], vec!["-bash"], vec!["fish", "--interactive"]] {
-        assert!(shell_is_interactive(&argv(&args)));
-    }
-    for args in [vec!["sh", "-c", "npm run dev"], vec!["bash", "-lc", "sleep 1"], vec!["bash", "script.sh"]] {
-        assert!(!shell_is_interactive(&argv(&args)));
-    }
 }

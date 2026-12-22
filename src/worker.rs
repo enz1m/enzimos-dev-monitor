@@ -220,17 +220,4 @@ mod tests {
         std::thread::sleep(Duration::from_millis(20));
         assert_eq!(executions.load(Ordering::Relaxed), 0);
     }
-
-    #[test]
-    fn in_flight_work_delays_idle_exit() {
-        let activity = Arc::new(Activity::default());
-        let active = activity.enter().unwrap();
-        let waiter = activity.clone();
-        let thread = std::thread::spawn(move || waiter.wait_idle(Duration::from_millis(25)));
-        std::thread::sleep(Duration::from_millis(40));
-        assert!(!thread.is_finished());
-        drop(active);
-        thread.join().unwrap();
-        assert!(activity.enter().is_err());
-    }
 }

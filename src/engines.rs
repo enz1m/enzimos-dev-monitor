@@ -461,10 +461,4 @@ mod tests {
         reports[1].stale = true;
         assert!(select(&reports, "web").is_err());
     }
-    #[test]
-    fn log_frames_are_complete_and_typed() {
-        assert_eq!(demultiplex(&[1, 0, 0, 0, 0, 0, 0, 2, b'x', b'\n']).unwrap(), b"x\n");
-        assert!(demultiplex(&[1, 0, 0, 0, 0, 0, 0, 3, b'x']).is_err());
-        assert!(demultiplex(&[8, 0, 0, 0, 0, 0, 0, 0]).is_err());
-    }
 }

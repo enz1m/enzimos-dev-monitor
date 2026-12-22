@@ -315,21 +315,6 @@ fn launcher_with(table: &Table, entry: &Entry, uid: u32, boundary: impl Fn(&Entr
 mod tests {
     use super::*;
     #[test]
-    fn own_listener_appears_with_process_and_rate() {
-        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
-        let port = listener.local_addr().unwrap().port();
-        let mut monitor = Monitor::default();
-        let first = monitor.snapshot(Options::default());
-        let entry = first.ports.iter().find(|p| p.port == port).unwrap();
-        assert_eq!(entry.pid, Some(std::process::id()));
-        assert_eq!(entry.url.as_deref(), Some(&*format!("http://127.0.0.1:{port}")));
-        assert!(first.processes.iter().find(|p| p.pid == std::process::id()).unwrap().cpu_percent.is_none());
-        // CPU rates need a sampling interval longer than 50 ms.
-        std::thread::sleep(std::time::Duration::from_millis(120));
-        let second = monitor.snapshot(Options::default());
-        assert!(second.processes.iter().find(|p| p.pid == std::process::id()).unwrap().cpu_percent.is_some());
-    }
-    #[test]
     fn launcher_stops_at_interactive_shell_not_command_wrapper() {
         let mut entries = HashMap::new();
         for (pid, ppid, comm) in

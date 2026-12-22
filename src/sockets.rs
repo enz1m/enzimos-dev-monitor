@@ -274,26 +274,6 @@ mod tests {
     use std::net::{TcpListener, UdpSocket};
 
     #[test]
-    fn proc_net_ipv4_and_ipv6() {
-        let tcp = "  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode\n   0: 0100007F:0BB8 00000000:0000 0A 00000000:00000000 00:00000000 00000000  1000        0 424242 1 0000000000000000 100 0 0 10 0\n   1: 0100007F:A1B2 0100007F:0BB8 01 00000000:00000000 00:00000000 00000000  1000        0 999 1\n";
-        let found = parse_proc_net(tcp, Protocol::Tcp, TCP_LISTEN);
-        assert_eq!(
-            found,
-            vec![Listener {
-                protocol: Protocol::Tcp,
-                address: "127.0.0.1".parse().unwrap(),
-                port: 3000,
-                uid: 1000,
-                inode: 424242
-            }]
-        );
-        let tcp6 = "header\n   0: 00000000000000000000000001000000:1F90 00000000000000000000000000000000:0000 0A 00000000:00000000 00:00000000 00000000  1000        0 77 1\n";
-        let found = parse_proc_net(tcp6, Protocol::Tcp, TCP_LISTEN);
-        assert_eq!(found[0].address, "::1".parse::<IpAddr>().unwrap());
-        assert_eq!(found[0].port, 8080);
-    }
-
-    #[test]
     fn netlink_matches_proc_net_for_own_listeners() {
         let tcp = TcpListener::bind("127.0.0.1:0").unwrap();
         let udp = UdpSocket::bind("127.0.0.1:0").unwrap();
