@@ -116,6 +116,10 @@ See [API](docs/API.md) for the client contract and [design](docs/DESIGN.md) for
 process ownership, container identity, privacy and resource bounds. Shell controls
 and consent belong to the integrating desktop.
 
+## Community
+
+Questions, ideas or something to show? Join the [enzimOS forum](https://forum.enzim.dev).
+
 ## License
 
 MIT; see [LICENSE](LICENSE).
